@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BPS Management | Official Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    :root {
+        --primary: #8b5cf6;
+        --success: #22c55e;
+        --bg: #020617;
+        --card-bg: rgba(30, 41, 59, 0.5);
+        --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: var(--bg); color: #fff; overflow-x: hidden; }
+
+    /* Logo Section */
+    .logo-container {
+        display: flex; flex-direction: column; align-items: center; padding: 40px 20px;
+        background: radial-gradient(circle at top, #1e293b, #020617);
+    }
+    .professional-logo {
+        width: 120px; height: 120px;
+        background: #0f172a; border: 3px solid var(--primary);
+        border-radius: 25px; display: flex; flex-direction: column;
+        justify-content: center; align-items: center;
+        box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+    }
+    .main-text { font-size: 40px; font-weight: 800; letter-spacing: -2px; }
+    .sub-text { font-size: 10px; font-weight: bold; color: var(--primary); letter-spacing: 2px; }
+
+    /* Navigation Tabs */
+    .tabs { 
+        display:flex; overflow-x: auto; gap:10px; padding:15px; 
+        position: sticky; top: 0; background: rgba(2, 6, 23, 0.95); 
+        backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid var(--border);
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tabs button { 
+        padding:12px 20px; border:1px solid var(--border); border-radius:12px; 
+        background:transparent; color:#94a3b8; cursor:pointer; font-size: 13px; 
+        font-weight: 600; white-space: nowrap; transition: 0.3s;
+    }
+    .tabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Sections */
+    .section { display:none; padding: 20px; max-width: 700px; margin: 0 auto; }
+    .section.active { display:block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from{opacity:0; transform: translateY(10px);} to{opacity:1; transform: translateY(0);} }
+
+    /* Student Cards */
+    .card { background: var(--card-bg); border: 1px solid var(--border); padding: 20px; border-radius: 24px; margin-bottom: 20px; }
+    .card h3 { color: var(--primary); margin-bottom: 15px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+
+    .student-item { 
+        background: rgba(255,255,255,0.05); padding: 15px; border-radius: 16px; 
+        margin-bottom: 12px; display: flex; justify-content: space-between; 
+        align-items: center; border: 1px solid rgba(255,255,255,0.05);
+    }
+    .student-info b { font-size: 15px; color: #fff; display: block; margin-bottom: 4px; }
+    .student-info span { font-size: 13px; color: var(--primary); font-weight: 600; display: block; }
+
+    .call-btn { 
+        background: var(--success); color: #000; width: 45px; height: 45px; 
+        border-radius: 12px; display: flex; justify-content: center; align-items: center;
+        text-decoration: none; font-size: 18px; transition: 0.3s;
+    }
+    .call-btn:active { transform: scale(0.9); }
+
+    /* Facility List */
+    .facility-item { 
+        padding: 12px; border-bottom: 1px solid var(--border); font-size: 13px; 
+        display: flex; align-items: center; gap: 10px; 
+    }
+
+    /* Input Styling */
+    input#search { 
+        width: 100%; padding: 14px; border-radius: 14px; border: 1px solid var(--border);
+        background: #0f172a; color: #fff; margin-bottom: 20px; font-size: 14px;
+    }
+
+    .footer { text-align: center; padding: 40px; font-size: 11px; opacity: 0.4; }
+</style>
+</head>
+<body>
+
+<div class="logo-container">
+    <div class="professional-logo">
+        <div class="main-text">BPS</div>
+        <div class="sub-text">OFFICIAL • 2026</div>
+    </div>
+    <h2 style="margin-top: 15px; font-size: 20px;">British Public School</h2>
+    <p style="font-size: 12px; opacity: 0.6;">Student Management System</p>
+</div>
+
+<div class="tabs">
+    <button onclick="showTab(event,'students')" class="active"><i class="fas fa-users"></i> Students</button>
+    <button onclick="showTab(event,'teachers')"><i class="fas fa-user-tie"></i> Faculty</button>
+    <button onclick="showTab(event,'facilities')"><i class="fas fa-star"></i> 40+ Facilities</button>
+    <button onclick="showTab(event,'feedback')"><i class="fas fa-comment"></i> Feedback</button>
+</div>
+
+<div class="section active" id="students">
+    <div class="card">
+        <h3>Registered Students (<span id="count">0</span>)</h3>
+        <input type="text" id="search" placeholder="Search by name or mobile number..." onkeyup="searchStudent()">
+        <div id="studentList">
+            </div>
+    </div>
+</div>
+
+<div class="section" id="teachers">
+    <div class="card">
+        <h3>Expert Teachers</h3>
+        <div id="teacherList"></div>
+    </div>
+</div>
+
+<div class="section" id="facilities">
+    <div class="card">
+        <h3>School Amenities</h3>
+        <div id="facilityList"></div>
+    </div>
+</div>
+
+<div class="section" id="feedback">
+    <div class="card">
+        <h3>Management Feedback</h3>
+        <textarea id="feedbackInput" placeholder="Enter your suggestion..." style="width:100%; height:100px; padding:12px; border-radius:12px; background:#0f172a; color:#fff; border:1px solid var(--border);"></textarea>
+        <button onclick="addFeedback()" style="width:100%; padding:14px; background:var(--primary); border:none; border-radius:12px; color:#fff; font-weight:800; margin-top:10px;">Submit Feedback</button>
+    </div>
+    <div id="feedbackList"></div>
+</div>
+
+<div class="footer">
+    Developed by NetFly Web Agency <br>
+    BPS Gaya • All Rights Reserved 2026
+</div>
+
+<script>
+// COMPLETE DATA - ALL NUMBERS INCLUDED
+const students = [["Gyan Prakash","6206617947"],["Roshan Lal","9263212945"],["Simi","9162844288"],["Afsana Khatoon","7667558903"],["Aftab Alam","7870654924"],["Ajay Kumar","7250131933"],["Ekke Raj","8797594653"],["Akshay Kumar","9204053621"],["Krishna Kumar","7979803439"],["Kritika Kumari","7061276497"],["Kuleshwar Kumar","9031103963"],["Kumar Singh","98252236478"],["Mangal Chand","8797189080"],["Manoj Kumar","7870292200"],["Motilal","9507242941"],["Om Prakash","99391818119"],["Payal Sharma","97715144434"],["Pooja Kumari","7903037760"],["Sonu Jaykar","7764889681"],["Gopal","926225301"],["Gudiya","9308624124"],["Gulab","9234304713"],["Student 01","9852491785"],["Student 02","9873639966"],["Student 03","9905284778"],["Student 04","9931004981"],["Student 05","991070216"],["Student 06","9934681505"],["Student 07","9934859649"],["Student 08","9934859649"],["Student 09","9955549034"],["Student 10","9955799988"],["Student 11","9006086306"],["Student 12","9031138063"],["Student 13","9031949975"],["Student 14","9097806600"],["Student 15","9135446140"],["Student 16","9204041234"],["Student 17","9234347689"],["Student 18","9234429203"],["Student 19","9234955512"],["Student 20","9263743348"]];
+
+const teacherData = [
+    ["Ranjeet Sar", "Mathematics Expert"],
+    ["Sunil Sar", "Senior Faculty"],
+    ["Jay Ram Sar", "General Educator"],
+    ["Ghanshyam Sar", "Senior Teacher"],
+    ["Anurag Sir", "Subject Expert"],
+    ["Loknath Sir", "Expert Faculty"],
+    ["Rizwana Ma’am", "Language Expert"]
+];
+
+const facilities = [
+    "Smart Classrooms", "Expert Faculty", "Purified Water", "CCTV Security", "Monthly Progress Reports", "Disciplined Environment", "Parent-Teacher Meetings", "Clean Campus", "Safety First Policy", "English Medium Study",
+    "Weekly Performance Tests", "Digital Attendance", "Moral Education", "Personal Hygiene Focus", "Cultural Activities", "Modern Teaching Methods", "Separate Washrooms", "Active Learning", "Art & Craft Classes", "Skill Workshops",
+    "Behavioral Training", "Digital Progress Cards", "Emergency First Aid", "Fire Safety", "Spoken English Practice", "Handwriting Classes", "Eco-Friendly Campus", "Well-Ventilated Rooms", "Secure Campus", "Affordable Fee Structure",
+    "Scholarships for Merit", "Exam Guidance", "Mental Arithmetic", "Reading Corners", "Healthy Teacher-Student Ratio", "Values Education", "Comfortable Seating", "Peaceful Location", "Innovative Learning Kits", "Reliable Management"
+];
+
+function loadStudents(data) {
+    const list = document.getElementById("studentList");
+    list.innerHTML = data.map(s => `
+        <div class="student-item">
+            <div class="student-info">
+                <b>${s[0]}</b>
+                <span><i class="fas fa-phone-alt" style="font-size:10px;"></i> ${s[1]}</span>
+            </div>
+            <a href="tel:${s[1]}" class="call-btn">
+                <i class="fas fa-phone"></i>
+            </a>
+        </div>
+    `).join('');
+    document.getElementById("count").innerText = data.length;
+}
+
+function searchStudent() {
+    let v = document.getElementById("search").value.toLowerCase();
+    const filtered = students.filter(s => s[0].toLowerCase().includes(v) || s[1].includes(v));
+    loadStudents(filtered);
+}
+
+function showTab(e, id) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    e.currentTarget.classList.add("active");
+}
+
+let fb = JSON.parse(localStorage.getItem("bps_final_v2")) || [];
+function renderFB() {
+    document.getElementById("feedbackList").innerHTML = fb.map(f => `
+        <div style="background:rgba(255,255,255,0.03); padding:12px; border-radius:12px; margin-top:10px; font-size:13px; border-left:4px solid var(--primary);">
+            ${f}
+        </div>
+    `).join("");
+}
+
+function addFeedback() {
+    let v = document.getElementById("feedbackInput").value;
+    if (!v.trim()) return;
+    fb.unshift(v);
+    localStorage.setItem("bps_final_v2", JSON.stringify(fb));
+    document.getElementById("feedbackInput").value = "";
+    renderFB();
+}
+
+window.onload = () => {
+    loadStudents(students);
+    renderFB();
+    document.getElementById("teacherList").innerHTML = teacherData.map(t => `
+        <div class="student-item">
+            <b>${t[0]}</b>
+            <span class="badge" style="background:rgba(139, 92, 246, 0.2); color:var(--primary); padding:4px 8px; border-radius:6px; font-size:11px;">${t[1]}</span>
+        </div>
+    `).join('');
+    document.getElementById("facilityList").innerHTML = facilities.map(f => `
+        <div class="facility-item"><i class="fas fa-check-circle" style="color:var(--success)"></i> ${f}</div>
+    `).join('');
+};
+</script>
+
+</body>
+</html>
